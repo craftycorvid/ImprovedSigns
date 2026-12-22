@@ -10,10 +10,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
-public class SignTextLootCondition implements LootItemCondition {
+public class SignTextLootCondition implements LootItemCondition.ContextUser {
     public static final SignTextLootCondition INSTANCE = new SignTextLootCondition();
 
     public SignTextLootCondition() {}
@@ -24,9 +25,12 @@ public class SignTextLootCondition implements LootItemCondition {
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> requiredContextParams() {
         return Set.of(LootContextParams.BLOCK_ENTITY);
     }
+
+    @Override
+    public void validate(ValidationContext context) {}
 
     @Override
     public boolean test(LootContext lootContext) {

@@ -44,12 +44,12 @@ public abstract class ItemFrameEntityMixin extends HangingEntity {
     // survives() pops the frame when anything collides with it. Let it keep hanging as long as the
     // block sharing its space isn't a full block, so trapdoors, slabs, buttons etc. can cover it.
     @Redirect(at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/decoration/ItemFrame;hasLevelCollision(Lnet/minecraft/world/phys/AABB;)Z"),
+            target = "Lnet/minecraft/world/entity/decoration/ItemFrame;collidesWithBlocks(Lnet/minecraft/world/phys/AABB;)Z"),
             method = "survives")
-    boolean onCheckLevelCollision(final ItemFrame frame, final AABB popBox) {
-        if (!this.hasLevelCollision(popBox))
+    boolean onCheckBlockCollision(final ItemFrame frame, final AABB popBox) {
+        if (!this.collidesWithBlocks(popBox))
             return false;
-        if (!MOD_CONFIG.enableFrameBlockSharing || !this.level().noBorderCollision(this, popBox))
+        if (!MOD_CONFIG.enableFrameBlockSharing)
             return true;
 
         return BlockPos.betweenClosedStream(popBox.deflate(1.0E-7)).anyMatch(
