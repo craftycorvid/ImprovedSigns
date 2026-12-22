@@ -2,7 +2,7 @@
 
 This mod is only for Fabric/Quilt Servers(or Single-Player) and requires [Fabric API](https://modrinth.com/mod/fabric-api) or [Quilted Fabric API](https://modrinth.com/mod/qsl)
 
-Actively maintained versions: 26.3, 1.21.1
+Actively maintained versions: 26.4.1, 1.21.1
 
 ### Features
 
